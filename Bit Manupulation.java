@@ -31,3 +31,18 @@ class Solution {
         return count;
     }
 }
+
+Input: nums = [1,2,3]
+Output: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]
+
+public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> res=new ArrayList<>();
+        for(int i=0;i<1<<nums.length;i++){ //we Required 2^n results so we have to run
+            List<Integer> row=new ArrayList<>();
+            for(int j=0;j<nums.length;j++){
+                if((i&1<<j)!=0) row.add(nums[j]);// to add to result or not based on 1 to n binary represention and 
+            }
+            res.add(row);
+        }
+        return res;
+    }
