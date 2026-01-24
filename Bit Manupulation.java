@@ -80,3 +80,34 @@ n	XOR(1..n)
 8	8 (= n)
 
 👉 The result repeats every 4 numbers
+
+
+
+// Online Java Compiler
+// give unique Elements 
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+         int[] nums = {1, 2, 1, 3, 5, 2};
+        System.out.println(Arrays.toString(getUnique(nums)));
+    }
+    static int[] getUnique(int []arr){
+        int xor=0;
+        for(int ele:arr){
+            xor^=ele;
+        }
+        //finding diff bit 
+        int bitDiff=(xor&(xor-1))^xor;
+        int ans1=0;int ans2=0;
+        for(int ele:arr){
+            if((ele&bitDiff)==0){
+                ans1^=ele;
+            }
+            else{
+                ans2^=ele;
+            }
+        }
+        if(ans1<ans2) return new int[]{ans1,ans2};
+        else return  new int[]{ans2,ans1};
+    }
+}
